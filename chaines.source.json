@@ -70,7 +70,8 @@
   "langue": "fr",
   "resolution": "720p",
   "enfants": true,
-  "epg": "Caillou"
+  "epg": "Caillou",
+  "garder": true
  },
  {
   "nom": "Atfal & Mawaheb TV",
@@ -258,7 +259,8 @@
   "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg",
   "langue": "en",
   "resolution": "1080p",
-  "epg": "BBC Earth — US"
+  "epg": "BBC Earth — US",
+  "garder": true
  },
  {
   "nom": "France 24 (français)",
