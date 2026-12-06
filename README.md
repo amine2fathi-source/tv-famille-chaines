@@ -6,7 +6,8 @@ sort de la liste ; elle revient dès qu'elle marche.
 
 | Fichier publié | Usage |
 |---|---|
-| `chaines.m3u` | VLC et lecteurs IPTV |
+| `chaines.m3u` | VLC et lecteurs IPTV (qualité d'origine, adaptative) |
+| `chaines-720.m3u` | petit écran ou Wi-Fi faible : variantes ≤ 720p et ≤ 3,5 Mb/s seulement |
 | `chaines.json` | `[{nom, groupe, url}]` |
 | `epg.xml` | guide des programmes XMLTV (partiel) |
 | `etat.json` | résultat du dernier test |

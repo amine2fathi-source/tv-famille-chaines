@@ -497,12 +497,89 @@ def arreter(sig, frame):
         threading.Thread(target=SERVEUR.shutdown, daemon=True).start()
 
 
+# --------------------------------------------------------------------------- #
+# Listes plafonnées (petit écran, Wi-Fi faible) : on ne garde que les variantes
+# HLS <= hauteur et <= débit max ; le lecteur adapte encore entre celles-là.
+# --------------------------------------------------------------------------- #
+PLAFOND_HAUTEUR = int(env("TV_PLAFOND_HAUTEUR", "720"))
+PLAFOND_DEBIT = int(env("TV_PLAFOND_DEBIT", "3500000"))
+UA_LECTEUR = "VLC/3.0.25 LibVLC/3.0.25"
+
+
+def _absolu(base, uri):
+    return urllib.parse.urljoin(base, uri)
+
+
+def plafonner_hls(url, texte):
+    """Renvoie une playlist maître filtrée (URI absolues), ou None si inutile."""
+    lignes = texte.splitlines()
+    if not any(l.startswith("#EXT-X-STREAM-INF") for l in lignes):
+        return None
+    if re.search(r"token|expires|exp=|hdnts|sig=", texte, re.I):
+        return None  # variantes signées : elles expireraient avant la nuit suivante
+    entete, variantes, i = [], [], 0
+    while i < len(lignes):
+        l = lignes[i].strip()
+        if l.startswith("#EXT-X-STREAM-INF") and i + 1 < len(lignes):
+            uri = lignes[i + 1].strip()
+            h = re.search(r"RESOLUTION=\d+x(\d+)", l)
+            bw = re.search(r"[^-]BANDWIDTH=(\d+)", "," + l)
+            variantes.append((int(h.group(1)) if h else 0, int(bw.group(1)) if bw else 0, l, _absolu(url, uri)))
+            i += 2
+            continue
+        if l.startswith("#EXT-X-I-FRAME-STREAM-INF"):
+            i += 1
+            continue
+        if 'URI="' in l:
+            l = re.sub(r'URI="([^"]+)"', lambda m: 'URI="%s"' % _absolu(url, m.group(1)), l)
+        if l:
+            entete.append(l)
+        i += 1
+    gardees = [v for v in variantes if (v[0] or 0) <= PLAFOND_HAUTEUR and (v[1] == 0 or v[1] <= PLAFOND_DEBIT)]
+    if not gardees:
+        gardees = [min(variantes, key=lambda v: (v[1] or 10 ** 12))]
+    if len(gardees) == len(variantes):
+        return None  # rien à retirer : la source d'origine suffit
+    corps = entete + [x for v in gardees for x in (v[2], v[3])]
+    return "\n".join(corps) + "\n"
+
+
+def ecrire_listes_plafonnees(chaines):
+    dossier = os.path.join(DATA, "hls%d" % PLAFOND_HAUTEUR)
+    os.makedirs(dossier, exist_ok=True)
+    lignes, n = ["#EXTM3U"], 0
+    for c in chaines:
+        if not (c.get("garder") or chaine_active(c["slug"])):
+            continue
+        url = c["url"]
+        try:
+            req = urllib.request.Request(c["url"], headers={"User-Agent": UA_LECTEUR})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                final = r.geturl()
+                texte = r.read(500000).decode("utf-8", "ignore")
+            filtre = plafonner_hls(final, texte)
+        except Exception:  # noqa: BLE001 - source d'origine en cas de doute
+            filtre = None
+        if filtre:
+            ecrire_atomique(os.path.join(dossier, c["slug"] + ".m3u8"), filtre)
+            url = "%s/hls%d/%s.m3u8" % (PUBLIC_URL, PLAFOND_HAUTEUR, c["slug"])
+            n += 1
+        attrs = 'tvg-id="%s" group-title="%s"' % (c["slug"], c.get("groupe", ""))
+        if c.get("logo"):
+            attrs += ' tvg-logo="%s"' % c["logo"]
+        lignes += ["#EXTINF:-1 %s,%s" % (attrs, c["nom"]), url]
+    ecrire_atomique(os.path.join(DATA, "chaines-%d.m3u" % PLAFOND_HAUTEUR), "\n".join(lignes) + "\n")
+    log("liste %dp : %d chaînes plafonnées" % (PLAFOND_HAUTEUR, n))
+    return n
+
+
 def une_fois():
     """Une passe complète puis sortie (tâche planifiée, ex. GitHub Actions)."""
     os.makedirs(DATA, exist_ok=True)
     charger_etat()
     chaines = charger_source()
     passe_test(chaines)
+    ecrire_listes_plafonnees(chaines)
     n = construire_epg(chaines)
     log("une passe : epg %d programmes" % n)
     return 0
