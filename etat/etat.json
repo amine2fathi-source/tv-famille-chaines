@@ -1,6 +1,6 @@
 {
- "mis_a_jour": 1796651245,
- "dernier_test": 1796651245,
+ "mis_a_jour": 1796740807,
+ "dernier_test": 1796740807,
  "en_cours": false,
  "seuil_ko": 2,
  "chaines": {
@@ -13,7 +13,7 @@
    "actif": true,
    "hauteur": "540p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "chada-tv": {
    "nom": "Chada TV",
@@ -24,7 +24,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "storychannel-tv": {
    "nom": "StoryChannel TV",
@@ -35,7 +35,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "medi1-tv-arabic": {
    "nom": "Medi1 TV Arabic",
@@ -46,7 +46,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "medi1-tv-afrique": {
    "nom": "Medi1 TV Afrique",
@@ -57,7 +57,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "gulli": {
    "nom": "Gulli",
@@ -68,7 +68,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "nickelodeon-junior": {
    "nom": "Nickelodeon Junior",
@@ -79,18 +79,18 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "caillou": {
    "nom": "Caillou",
    "groupe": "Enfants",
    "url": "https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8",
    "statut": "ko",
-   "echecs": 5,
+   "echecs": 6,
    "actif": false,
    "hauteur": "",
    "codecs": "",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "atfal-mawaheb-tv": {
    "nom": "Atfal & Mawaheb TV",
@@ -101,7 +101,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "pbs-kids": {
    "nom": "PBS Kids",
@@ -112,7 +112,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "abc-kids-australie": {
    "nom": "ABC Kids (Australie)",
@@ -123,7 +123,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "moonbug-kids": {
    "nom": "Moonbug Kids",
@@ -134,7 +134,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "baby-shark-tv": {
    "nom": "Baby Shark TV",
@@ -145,7 +145,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "nickelodeon-france": {
    "nom": "Nickelodeon (France)",
@@ -156,7 +156,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "mbc-3": {
    "nom": "MBC 3",
@@ -167,7 +167,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "tiny-pop": {
    "nom": "Tiny Pop",
@@ -178,7 +178,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "pop-kids": {
    "nom": "Pop Kids",
@@ -189,7 +189,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "nick-jr-pluto": {
    "nom": "Nick Jr. (Pluto)",
@@ -198,9 +198,9 @@
    "statut": "ok",
    "echecs": 0,
    "actif": true,
-   "hauteur": "720p",
+   "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "kartoon-channel": {
    "nom": "Kartoon Channel!",
@@ -211,7 +211,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "babyfirst": {
    "nom": "BabyFirst",
@@ -222,7 +222,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "naturetime": {
    "nom": "NatureTime",
@@ -233,7 +233,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "naturetime-france": {
    "nom": "NatureTime France",
@@ -244,7 +244,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "animaux": {
    "nom": "Animaux",
@@ -255,7 +255,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "wildearth": {
    "nom": "WildEarth",
@@ -266,7 +266,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "ushuaia-tv": {
    "nom": "Ushuaia TV",
@@ -277,7 +277,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "science-vie-tv": {
    "nom": "Science & Vie TV",
@@ -288,7 +288,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "asharq-discovery": {
    "nom": "Asharq Discovery",
@@ -297,20 +297,20 @@
    "statut": "ok",
    "echecs": 0,
    "actif": true,
-   "hauteur": "1080p",
+   "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "bbc-earth": {
    "nom": "BBC Earth",
    "groupe": "Documentaires",
    "url": "https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8",
    "statut": "ko",
-   "echecs": 5,
+   "echecs": 6,
    "actif": false,
    "hauteur": "",
    "codecs": "",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "france-24-francais": {
    "nom": "France 24 (français)",
@@ -321,7 +321,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "al-jazeera-arabe": {
    "nom": "Al Jazeera (arabe)",
@@ -332,7 +332,7 @@
    "actif": true,
    "hauteur": "1080p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "euronews-francais": {
    "nom": "Euronews (français)",
@@ -343,7 +343,7 @@
    "actif": true,
    "hauteur": "720p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   },
   "spacetoon-arabic": {
    "nom": "Spacetoon Arabic",
@@ -354,7 +354,7 @@
    "actif": true,
    "hauteur": "576p",
    "codecs": "aac/h264",
-   "dernier": 1796651245
+   "dernier": 1796740807
   }
  }
 }
